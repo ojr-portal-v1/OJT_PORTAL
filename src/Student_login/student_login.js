@@ -1,8 +1,16 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import StudentProfile from './student_profile_field';
 import StudentResumeSection from './student_resume_section';
-import { fetchstudentData, updatestudentData } from './studentDataApi';
 import './student_login.css';
+
+function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(new Error('Could not read resume file.'));
+        reader.readAsDataURL(file);
+    });
+}
 
 const SECTIONS = [
     { id: 'overview', label: 'Dashboard', number: '01' },
@@ -41,59 +49,28 @@ function StudentLogin({ initialProfile = {}, onLogout }) {
     const [applications] = useState([]);
     const [announcements] = useState([]);
 
-    useEffect(() => {
-        const prn = String(initialProfile.prn || '')
-            .trim()
-            .toUpperCase();
-        if (!prn) return;
-
-        fetchstudentData(prn)
-            .then((data) => {
-                const record = data?.student || data;
-                if (!record) return;
-
-                setStudent((prev) => ({
-                    ...prev,
-                    photo: typeof record.photo === 'string' ? record.photo.trim() : '',
-                    fullName: record.fullName || prev.fullName,
-                    prn: record.prn || prev.prn,
-                    email: record.email || prev.email,
-                    phone: record.phone || prev.phone,
-                    faculty: record.faculty || prev.faculty,
-                    department: record.department || prev.department,
-                    course: record.course || prev.course,
-                    academicYear: record.academicYear || prev.academicYear,
-                    cgpa: record.cgpa ?? prev.cgpa,
-                    skills: Array.isArray(record.skills) ? record.skills.join(', ') : record.skills ?? prev.skills,
-                    bio: record.bio || record.careerObjective || prev.bio || '',
-                    resume: record.resume || record.resumeName || prev.resume || '',
-                    resumeName: record.resumeName || record.resume || prev.resumeName || '',
-                    resumeDataUrl: record.resumeDataUrl || prev.resumeDataUrl || '',
-                    resumeSize: record.resumeSize || prev.resumeSize || '',
-                    resumeType: record.resumeType || prev.resumeType || '',
-                    resumeUpdatedAt: record.resumeUpdatedAt || prev.resumeUpdatedAt || '',
-                    isVerified: Boolean(record.verified ?? record.isVerified),
-                    updatedAt: record.updatedAt || prev.updatedAt || '',
-                }));
-            })
-            .catch((err) => {
-                console.error(err.message);
-            });
-    }, [initialProfile.prn]);
-
     async function handleSaveProfile(updatedStudent) {
-        const saved = await updatestudentData(updatedStudent.prn, updatedStudent);
-        const record = saved?.student || saved;
-        if (!record) return;
+        let resumeDataUrl = updatedStudent.resumeDataUrl || '';
+        if (updatedStudent.resumeFile) {
+            resumeDataUrl = await fileToBase64(updatedStudent.resumeFile);
+        } else if (!updatedStudent.resume) {
+            resumeDataUrl = '';
+        }
+
+        const now = new Date().toISOString();
 
         setStudent((prev) => ({
             ...prev,
-            cgpa: record.cgpa ?? prev.cgpa,
-            skills: Array.isArray(record.skills) ? record.skills.join(', ') : record.skills ?? prev.skills,
-            bio: record.bio || prev.bio,
-            resume: record.resumeName || record.resume || prev.resume,
-            resumeDataUrl: record.resumeDataUrl || prev.resumeDataUrl || '',
-            updatedAt: record.updatedAt || new Date().toISOString(),
+            cgpa: updatedStudent.cgpa ?? prev.cgpa,
+            skills: Array.isArray(updatedStudent.skills) ? updatedStudent.skills.join(', ') : updatedStudent.skills ?? prev.skills,
+            bio: updatedStudent.bio || prev.bio,
+            resume: updatedStudent.resume || '',
+            resumeName: updatedStudent.resume || '',
+            resumeSize: updatedStudent.resumeSize || '',
+            resumeType: updatedStudent.resumeType || '',
+            resumeDataUrl,
+            resumeUpdatedAt: updatedStudent.resume ? now : '',
+            updatedAt: now,
             resumeFile: null,
         }));
     }
