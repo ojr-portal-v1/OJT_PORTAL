@@ -1,0 +1,108 @@
+.student-resume-preview {
+    display: inline-flex;
+    min-height: 32px;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 0.74rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.student-resume-page {
+    display: grid;
+    gap: 20px;
+}
+
+.student-resume-page > .profile-saved-box {
+    width: 100%;
+}
+
+.student-resume-preview:hover {
+    border-color: #93c5fd;
+    background: #dbeafe;
+}
+
+.student-resume-preview:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+.student-resume-preview-backdrop {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgb(15 23 42 / 70%);
+}
+
+.student-resume-preview-dialog {
+    display: flex;
+    width: min(900px, 100%);
+    height: min(760px, 100%);
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 24px 70px rgb(15 23 42 / 30%);
+}
+
+.student-resume-preview-header {
+    display: flex;
+    min-height: 56px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.student-resume-preview-header strong {
+    overflow: hidden;
+    color: #102b4b;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.student-resume-preview-close {
+    padding: 7px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: #ffffff;
+    color: #334155;
+    font: inherit;
+    cursor: pointer;
+}
+
+.student-resume-preview-dialog iframe,
+.student-resume-preview-dialog img {
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    flex: 1;
+    border: 0;
+    object-fit: contain;
+}
+
+@media (max-width: 520px) {
+    .student-resume-preview-backdrop {
+        padding: 10px;
+    }
+
+    .profile-saved-resume-row {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .profile-resume-btns {
+        flex-wrap: wrap;
+    }
+}

@@ -1,0 +1,423 @@
+.profile-center-shell {
+    width: min(840px, 100%);
+    margin: 0 auto;
+    display: grid;
+    gap: 16px;
+}
+
+.profile-unified-card {
+    overflow: hidden;
+    border: 1px solid #dfe6ef;
+    border-radius: 16px;
+    background: #ffffff;
+    box-shadow: 0 6px 20px rgba(16, 43, 75, 0.045);
+}
+
+/* ==========================================================================
+   1. Top Cover Banner & Centered Student Identity
+   ========================================================================== */
+.profile-cover-banner {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    height: 92px;
+    padding: 16px 22px;
+    background: #102b4b;
+}
+
+.profile-college-tag {
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.12);
+    color: #dbeafe;
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.profile-status-chip {
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 700;
+}
+
+.profile-status-chip.verified {
+    background: #ecfdf3;
+    color: #15803d;
+}
+
+.profile-status-chip.pending {
+    background: #fff7ed;
+    color: #b45309;
+}
+
+.profile-identity-center {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    padding: 0 24px 20px;
+    margin-top: -44px;
+}
+
+.profile-avatar-ring {
+    display: grid;
+    width: 88px;
+    height: 88px;
+    place-items: center;
+    overflow: hidden;
+    border: 4px solid #ffffff;
+    border-radius: 50%;
+    background: #e8f0fa;
+    color: #102b4b;
+    font-size: 2rem;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(16, 43, 75, 0.14);
+}
+
+.profile-avatar-ring img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.profile-identity-center h2 {
+    margin-top: 12px;
+    color: #102b4b;
+    font-size: 1.3rem;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.profile-email-text {
+    margin-top: 3px;
+    color: #64748b;
+    font-size: 0.8rem;
+}
+
+.profile-prn-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 11px;
+    padding: 5px 14px;
+    border: 1px solid #dbe5f0;
+    border-radius: 999px;
+    background: #f8fafc;
+}
+
+.profile-prn-pill span {
+    color: #64748b;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+}
+
+.profile-prn-pill strong {
+    color: #163f6c;
+    font-size: 0.8rem;
+    font-weight: 800;
+}
+
+/* ==========================================================================
+   2. Centered 4-Box Registration Strip (Read-Only)
+   ========================================================================== */
+.profile-reg-strip {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 0 26px 24px;
+    padding: 14px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f8fafc;
+    text-align: center;
+}
+
+.profile-reg-item {
+    display: grid;
+    gap: 4px;
+    padding: 0 6px;
+    border-right: 1px solid #e2e8f0;
+}
+
+.profile-reg-item:last-child {
+    border-right: 0;
+}
+
+.profile-reg-item span {
+    color: #64748b;
+    font-size: 0.64rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+}
+
+.profile-reg-item strong {
+    color: #1e293b;
+    font-size: 0.82rem;
+    font-weight: 700;
+}
+
+.profile-section-divider {
+    height: 1px;
+    background: #e6ecf3;
+}
+
+/* ==========================================================================
+   3. Career & Academic Profile Header
+   ========================================================================== */
+.profile-career-body {
+    padding: 24px 28px 28px;
+}
+
+.profile-career-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.profile-career-header h3 {
+    margin-top: 4px;
+    color: #102b4b;
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+.profile-career-header p {
+    margin-top: 4px;
+    color: #64748b;
+    font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   4. Editable Career Form, Resume Strip & Skill Chips
+   ========================================================================== */
+.profile-career-form {
+    display: grid;
+    gap: 16px;
+}
+
+.profile-two-col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.profile-resume-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 42px;
+    padding: 4px 6px 4px 11px;
+    border: 1px solid #d7dfe8;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.profile-resume-info {
+    display: flex;
+    flex: 1 1 auto;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.profile-pdf-pill {
+    flex: 0 0 auto;
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: #fee2e2;
+    color: #b91c1c;
+    font-size: 0.64rem;
+    font-weight: 800;
+}
+
+.profile-pdf-pill.is-img {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.profile-resume-placeholder {
+    color: #94a3b8;
+    font-size: 0.82rem;
+    font-weight: 400;
+}
+
+.profile-resume-filename {
+    overflow: hidden;
+    color: #26364b;
+    font-size: 0.82rem;
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.profile-resume-btns {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+}
+
+.profile-compact-btn {
+    min-height: 32px !important;
+    padding: 5px 11px !important;
+    font-size: 0.74rem !important;
+}
+
+.profile-delete-btn {
+    display: inline-flex;
+    min-height: 32px;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #b91c1c;
+    font: inherit;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+
+.profile-delete-btn:hover {
+    border-color: #f87171;
+    background: #fee2e2;
+}
+
+.profile-delete-link {
+    padding: 5px 8px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #b91c1c;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.profile-delete-link:hover {
+    background: #fef2f2;
+}
+
+.profile-skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.profile-skill-tags span {
+    padding: 4px 10px;
+    border: 1px solid #dbe5f0;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1e4c7a;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+/* ==========================================================================
+   5. Saved Profile Summary View (Shown After Clicking Save)
+   ========================================================================== */
+.profile-saved-summary {
+    display: grid;
+    gap: 16px;
+}
+
+.profile-saved-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.profile-saved-box,
+.profile-saved-block {
+    padding: 14px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.profile-saved-box>span,
+.profile-saved-block>span {
+    display: block;
+    margin-bottom: 6px;
+    color: #64748b;
+    font-size: 0.66rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+}
+
+.profile-saved-box strong {
+    color: #102b4b;
+    font-size: 0.96rem;
+    font-weight: 800;
+}
+
+.profile-saved-resume-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.profile-bio-display {
+    color: #1e293b;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    white-space: pre-line;
+}
+
+.profile-empty-muted {
+    color: #64748b;
+    font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   6. Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 760px) {
+    .profile-reg-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin: 0 16px 20px;
+    }
+
+    .profile-reg-item:nth-child(2) {
+        border-right: 0;
+    }
+
+    .profile-career-body {
+        padding: 20px 18px 22px;
+    }
+}
+
+@media (max-width: 520px) {
+
+    .profile-reg-strip,
+    .profile-two-col,
+    .profile-saved-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-reg-item {
+        border-right: 0;
+        border-bottom: 1px solid #e2e8f0;
+        padding-bottom: 8px;
+    }
+
+    .profile-reg-item:last-child {
+        border-bottom: 0;
+        padding-bottom: 0;
+    }
+}
